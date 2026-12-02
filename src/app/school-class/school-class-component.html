@@ -6,15 +6,18 @@
                     <h1>Classes</h1>
                     <p>Manage all classes in the school.</p>
                 </div>
-
-                <button class="add-class-btn" (click)="router.navigate(['/classes/add'])">
-                    <svg lucidePlus></svg>
-                    Add Class
-                </button>
+                
+                @if (showAdd()) {
+                    <button class="add-class-btn" (click)="router.navigate(['/classes/add'])">
+                        <svg lucidePlus></svg>
+                        Add Class
+                    </button>
+                }
             </header>
 
             @for (schoolClass of classes(); track schoolClass.id) {
-                <article class="class-card">
+                <article class="class-card" 
+                    (click)="router.navigate(['/classes', schoolClass.id])">
                     <div>
                         <h2>{{ schoolClass.name }}</h2>
                         <p>Academic Year {{ schoolClass.academicYear }}</p>
@@ -23,6 +26,11 @@
                     <div class="arrow"> → </div>
                 </article>
             }
+
+            <ngb-pagination class="pagination-container" [collectionSize]="pageSize() * totalPages()"
+                [pageSize]="pageSize()" [page]="currentPage()"
+                (pageChange)="onPageChange($event)">
+            </ngb-pagination>
         </section>
     </main>
 }

@@ -3,6 +3,12 @@ import { inject, Service, signal } from '@angular/core';
 import { SchoolClass } from './school-class';
 import { environment } from '../../environments/environment';
 
+interface SchoolClassResponse {
+    schoolClasses: SchoolClass[],
+    currentPage: number,
+    totalPages: number
+}
+
 @Service()
 export class SchoolClassService {
     
@@ -12,8 +18,11 @@ export class SchoolClassService {
 
     private http = inject(HttpClient);
 
-    getAll() {
-        return this.http.get<SchoolClass[]>(this.classesApiBaseUrl);
+    getAll(pageNumber?: number) {
+        if(!pageNumber)
+            return this.http.get<SchoolClassResponse>(this.classesApiBaseUrl);
+
+        return this.http.get<SchoolClassResponse>(`${this.classesApiBaseUrl}?page=${pageNumber}`);
     }
 
     get(id: number) {

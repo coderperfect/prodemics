@@ -114,6 +114,45 @@ header button:hover {
     height: 18px;
 }
 
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* Pagination */
+
+::ng-deep .pagination {
+    gap: .4rem;
+}
+
+::ng-deep .page-link {
+    border: none;
+    border-radius: 10px;
+
+    color: var(--text-primary);
+
+    box-shadow: 0 2px 6px rgba(15,23,42,.05);
+
+    transition: .2s;
+}
+
+::ng-deep .page-link:hover {
+    background: #eef4ff;
+    color: var(--accent);
+}
+
+::ng-deep .page-item.active .page-link {
+    background: var(--accent);
+    color: white;
+
+    box-shadow: 0 6px 16px rgba(59,130,246,.25);
+}
+
+::ng-deep .page-item.disabled .page-link {
+    opacity: .45;
+}
+
 @media (min-width: 768px) {
     main {
         padding: 3rem 2rem;
@@ -132,5 +171,9 @@ header button:hover {
 
     .add-class-btn {
         width: auto;
+    }
+
+    .pagination-container {
+        margin-top: 2.5rem;
     }
 }
