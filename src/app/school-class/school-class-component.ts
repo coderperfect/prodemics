@@ -63,16 +63,4 @@ export class SchoolClassComponent {
     this.currentPage.set(page);
     this.loadClasses(page);
   }
-
-  addClass() {
-    this.schoolClassService.create({
-      id: null,
-      name: '11-A',
-      academicYear: 2026
-    }).subscribe(() => {this.loadClasses();});
-  }
-
-  deleteClass(id: number) {
-    this.schoolClassService.delete(id).subscribe(() => this.loadClasses());
-  }
 }
