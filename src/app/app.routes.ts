@@ -7,6 +7,7 @@ import { NoticeFormComponent } from './notice/notice-form/notice-form.component'
 import { authGuard } from './login/auth.guard';
 import { SchoolClassComponent } from './school-class/school-class-component';
 import { SchoolClassFormComponent } from './school-class/school-class-form-component/school-class-form-component';
+import { SchoolClassDetailsComponent } from './school-class/school-class-details-component/school-class-details-component';
 
 export const routes: Routes = [
   {
@@ -46,6 +47,10 @@ export const routes: Routes = [
       {
         path: 'add',
         component: SchoolClassFormComponent
+      },
+      {
+        path: ':id',
+        component: SchoolClassDetailsComponent
       },
       {
         path: ':id/edit',

@@ -1,0 +1,110 @@
+<main class="class-details">
+    <a class="back-link" routerLink="/classes"> 
+        <svg lucideArrowLeft></svg>
+        Back to Classes
+    </a>
+
+    <header class="page-header">
+        <div>
+            <h1>Class Details</h1>
+            <p class="subtitle">
+                View and manage information about this class.
+            </p>
+        </div>
+    </header>
+
+    @if (schoolClass(); as schoolClass) {
+        <section class="class-overview">
+            <div class="class-icon">
+                <span>CL</span>
+            </div>
+
+            <div class="class-heading">
+                <h2>{{ schoolClass.name }}</h2>
+                <p>Academic Year {{ schoolClass.academicYear }}</p>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Basic Information</h2>
+                    <p>General information about this class.</p>
+                </div>
+            </div>
+
+            <div class="information-grid">
+                <div class="information-item">
+                    <span class="information-label">Class Name</span>
+                    <span class="information-value">
+                        {{ schoolClass.name }}
+                    </span>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-label">Academic Year</span>
+                    <span class="information-value">
+                        {{ schoolClass.academicYear }}
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Class Sections</h2>
+                    <p>
+                        Manage the different sections belonging to this class.
+                    </p>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-state-icon">▦</div>
+                <h3>No sections available</h3>
+                <p>
+                    Sections such as A, B and C will appear here
+                    once they have been created.
+                </p>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Academic Information</h2>
+                    <p>
+                        Information about the academic structure of this class.
+                    </p>
+                </div>
+            </div>
+
+            <div class="coming-soon-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">▤</span>
+                    <div>
+                        <h3>Subjects</h3>
+                        <p>Subjects assigned to this class.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">♙</span>
+                    <div>
+                        <h3>Students</h3>
+                        <p>Students enrolled in this class.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">♧</span>
+                    <div>
+                        <h3>Teachers</h3>
+                        <p>Teachers assigned to this class.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+</main>
